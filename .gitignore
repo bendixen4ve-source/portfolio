@@ -1,0 +1,14 @@
+# Systemfiler
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Store originalfiler (kun web-versionerne skal med)
+*.mov
+*.psd
+img/motion/CoachDP - *.mp4
+img/motion/* (preview).mp4
