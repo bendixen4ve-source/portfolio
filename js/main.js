@@ -87,7 +87,7 @@ if (hero) {
   }
 
   if (reduceMotion) {
-    // Ingen bevægelse: placér bare lyset bag ansigtet
+    // Ingen bevægelse: placer bare lyset bag ansigtet
     const heroBox = hero.getBoundingClientRect();
     const stageBox = stageEl.getBoundingClientRect();
     glow.style.setProperty("--gx", `${stageBox.left - heroBox.left + stageBox.width / 2}px`);
@@ -110,7 +110,7 @@ menuBtn.addEventListener("click", () => {
 });
 
 
-// --- 5. Kopiér e-mail ---
+// --- 5. Kopier e-mail ---
 const copyBtn = document.querySelector("[data-copy]");
 const copyLabel = copyBtn.querySelector("[data-copy-label]");
 
@@ -144,7 +144,7 @@ const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
       entry.target.classList.add("is-visible");
-      revealObserver.unobserve(entry.target);   // kun én gang
+      revealObserver.unobserve(entry.target);   // kun en gang
     }
   });
 }, { threshold: 0.15 });
@@ -288,7 +288,7 @@ if (lightbox) {
 }
 
 
-// --- 12. Videoer: respektér "reduceret bevægelse" ---
+// --- 12. Videoer: respekter "reduceret bevægelse" ---
 // Autoplay-videoer stoppes og får kontroller, så brugeren selv kan starte dem.
 if (reduceMotion) {
   document.querySelectorAll("video[autoplay]").forEach((v) => {
