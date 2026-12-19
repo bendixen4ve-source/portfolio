@@ -1347,6 +1347,44 @@ img.gallery-item__media {
   color: #8f8b84;
 }
 
+.contact-info {
+  max-width: 34rem;
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid #2a2a2a;
+}
+
+.contact-info__lead {
+  color: var(--color-paper);
+}
+
+.contact-info__list {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-left: 1.25rem;
+  list-style: decimal;
+  color: #b5b0a8;
+}
+
+.contact-info__list li::marker {
+  color: #8f8b84;
+}
+
+.contact-info__link {
+  display: inline-block;
+  margin-top: var(--space-4);
+  color: var(--color-paper);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-info__link:hover {
+  color: #b5b0a8;
+}
+
+#samarbejde { scroll-margin-top: var(--header-h); }
+
 .site-footer__bottom {
   display: flex;
   flex-wrap: wrap;
