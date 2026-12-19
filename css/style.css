@@ -38,7 +38,7 @@
 
   --radius-s: 4px;
   --radius-m: 12px;
-  --container: 1280px;
+  --container: 1312px;   /* 1440px - 2 × 64px margin (Figma) */
   --margin: 20px;
   --header-h: 64px;
 }
@@ -126,9 +126,10 @@ section {
   min-height: 44px;
   padding: 0 var(--space-4);
   border-radius: 999px;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.9375rem;
   font-weight: 500;
+  letter-spacing: -0.01em;
   transition: background 0.2s ease;
 }
 
@@ -321,7 +322,7 @@ section {
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: var(--space-5) var(--space-8);
+  padding-block: var(--space-5);
 }
 
 /* Prikgitter som et design-canvas – toner ud mod kanterne */
@@ -421,11 +422,12 @@ section {
   border: 1px solid var(--color-line);
   border-radius: 16px;
   box-shadow: 0 12px 28px rgba(20, 20, 20, 0.1);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
 }
 
-.tool:hover .logo-box {
-  transform: translateY(-6px) rotate(-4deg);
+.tool:hover .logo-box,
+.tool:focus-visible .logo-box {
+  transform: translateY(-4px) scale(1.06) rotate(-4deg);
   box-shadow: 0 18px 36px rgba(20, 20, 20, 0.16);
 }
 
@@ -492,7 +494,7 @@ section {
 
 /* Navnet: kun "Bendixen" som graffiti-tag */
 .hero__name {
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
   font-family: var(--font-tag);
   font-size: var(--fs-name);
   font-weight: 400;
@@ -502,13 +504,13 @@ section {
 }
 
 .hero__lead {
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
   font-size: 1.125rem;
   color: #3a3833;
 }
 
 .hero .btn {
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
 }
 
 /* --- Cases: intro og oversigt --- */
@@ -1290,7 +1292,7 @@ img.gallery-item__media {
 
 /* --- Footer = kontakt --- */
 .site-footer {
-  padding-top: var(--space-9);
+  padding-top: var(--space-8);
   background: var(--color-ink);
   color: var(--color-paper);
 }
@@ -1390,7 +1392,7 @@ img.gallery-item__media {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-top: var(--space-9);
+  margin-top: var(--space-8);
   padding-block: var(--space-4);
   border-top: 1px solid #2a2a2a;
   font-size: 0.875rem;
@@ -1458,6 +1460,10 @@ img.gallery-item__media {
   }
 
   .stage { height: 420px; }
+  .hero { padding-block: var(--space-6) var(--space-7); }
+  .hero__lead { margin-top: var(--space-5); }
+  .site-footer { padding-top: var(--space-9); }
+  .site-footer__bottom { margin-top: var(--space-9); }
   .cases-intro { padding-block: var(--space-7) var(--space-9); }
   .case { padding-block: var(--space-9); }
 
