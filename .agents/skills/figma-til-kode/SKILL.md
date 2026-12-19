@@ -17,7 +17,14 @@ Mål: koden skal se ud og opføre sig som Figma-designet og samtidig følge proj
 3. **Oversæt værdier til tokens.** Figma-farver og -afstande skal mappes til variablerne i `:root` (fx `#E2432A` → `var(--color-accent)`, 24px → `var(--space-3)`). Opret kun et nyt token, hvis der ikke findes et, og sig det i svaret.
 4. **Skriv semantisk HTML.** `header`, `nav`, `main`, `section`, `article`, `footer`. Én `h1` pr. side, rigtige overskriftsniveauer, alt-tekst på billeder, knapper som `<button>` og links som `<a>`.
 5. **Skriv CSS mobile first.** Basis til mobil, derefter `@media (min-width: 768px)` og `(min-width: 1024px)` i de fælles breakpoint-blokke nederst i filen. Desktop bruger 12-kolonners grid.
-6. **Interaktion.** Hover, fokus og animationer, som Figma beskriver i komponentbeskrivelsen, laves i CSS eller vanilla JS i `js/main.js`. Respektér `prefers-reduced-motion`.
+6. **Tilføj effekterne, som Figma ikke kan vise.** Figma er statisk, så de her effekter tilføjes altid i koden (CSS eller vanilla JS i `js/main.js`) – genbrug det, der allerede findes:
+   - **Reveal ved scroll:** sektioner og kort glider ind og toner frem (IntersectionObserver, klassen `.reveal` → `.is-visible`).
+   - **Hop på ikoner:** værktøjslogoer og ikoner laver et lille hop/løft ved hover (`transform: translateY(-4px)` + let skalering).
+   - **Hover på knapper:** pilen `→` i `.btn` glider lidt til højre, og knappen skifter farve.
+   - **Hover på billeder:** case- og galleribilleder zoomer en smule ind (`scale(1.03)`) inde i deres ramme.
+   - **Fokus:** synlig `:focus-visible`-ramme på alle links og knapper.
+   - **Video:** motion graphics afspilles `autoplay muted loop playsinline`.
+   - **Reduced motion:** alle animationer slås fra under `@media (prefers-reduced-motion: reduce)`, og autoplay-videoer stoppes.
 7. **Test.** Kør skill'en `kvalitetstjek`.
 
 ## Output
